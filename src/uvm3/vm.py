@@ -20,6 +20,7 @@ class VirtualMachine:
             "LOAD_CONST": self.load_const,
             "READ_MEM": self.read_mem,
             "WRITE_MEM": self.write_mem,
+            "SHL": self.shift_left,
         }
 
     def fetch(self):
@@ -63,3 +64,9 @@ class VirtualMachine:
         """WRITE_MEM B,C,D: M[R[D] + B] = R[C]."""
         address = self.registers[base] + offset
         self.memory.write(address, self.registers[source])
+
+    def shift_left(self, target, source, shift_address):
+        """SHL B,C,D: M[B] = R[C] << M[D], оба операнда беззнаковые."""
+        shift = self.memory.read(shift_address)
+        result = self.registers[source] << shift
+        self.memory.write(target, result)
